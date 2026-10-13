@@ -3,3 +3,5 @@
 1_tokenizer/hindi_spm.model
 1_tokenizer/hindi_spm.vocab
 2_embedding_alignment/aligned_llama3_hindi/model.safetensors
+3_training/cpt_mixed_corpus.txt
+3_training/cpt_smoke_test/
