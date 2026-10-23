@@ -24,6 +24,7 @@ def prepare_corpus():
     eng_lines = [item["text"].strip() for item in eng_dataset if len(item["text"].strip()) > 30]
     
     # Sample exact count for the ~75/25 split
+    random.seed(42)
     eng_lines = random.sample(eng_lines, target_english_count)
     print(f"Loaded {len(eng_lines)} English sentences.")
     
