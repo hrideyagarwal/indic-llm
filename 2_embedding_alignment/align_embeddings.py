@@ -5,7 +5,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from tqdm import tqdm
 
 # Hardcode your token here
-HF_TOKEN = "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"
+HF_TOKEN = os.environ["HF_TOKEN"]
 
 # Automatically authenticate your session
 login(token=HF_TOKEN)

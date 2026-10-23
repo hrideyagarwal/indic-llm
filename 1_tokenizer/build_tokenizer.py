@@ -5,9 +5,9 @@ from tokenizers.trainers import BpeTrainer
 from tokenizers.pre_tokenizers import Whitespace
 import os
 
-HF_TOKEN = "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"
+HF_TOKEN = os.environ["HF_TOKEN"]
 MODEL_ID = "meta-llama/Meta-Llama-3-8B"
-CORPUS = "1_tokenizer/hindi_corpus_clean.txt"
+CORPUS = "1_tokenizer/hindi_corpus_tokenizer.txt"
 OUTPUT_DIR = "1_tokenizer/modified_tokenizer"
 
 print("Step 1: Loading original LLaMA tokenizer...")
@@ -39,11 +39,11 @@ new_tokens = [
     and len(token) >= 2
 ]
 # Sort by length descending — longer tokens = better merges
-new_tokens = sorted(new_tokens, key=len, reverse=True)
+new_tokens = sorted(new_tokens, key=lambda t: (-len(t), hindi_vocab[t]))  # longest first, then most frequent
 print(f"New Devanagari tokens to add: {len(new_tokens)}")
 print(f"Sample (longest first): {new_tokens[:10]}")
 
-print(f"\nStep 4: Adding top {min(500, len(new_tokens))} tokens to LLaMA tokenizer...")
+print(f"\nStep 4: Adding top {min(2000, len(new_tokens))} tokens to LLaMA tokenizer...")
 added = llama_tokenizer.add_tokens(new_tokens[:2000])
 print(f"Successfully added: {added}")
 print(f"New vocab size: {len(llama_tokenizer)}")

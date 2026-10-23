@@ -10,5 +10,5 @@
     "attention_mask"
   ],
   "model_max_length": 1000000000000000019884624838656,
-  "tokenizer_class": "PreTrainedTokenizerFast"
+  "tokenizer_class": "TokenizersBackend"
 }
