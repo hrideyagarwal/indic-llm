@@ -13,7 +13,7 @@ OUTPUT_DIR = "./cpt_output"
 HF_TOKEN = os.environ.get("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")    # set with: export HF_TOKEN=your_token
 
 MAX_SEQ_LENGTH = 512
-MAX_STEPS = 1000            # 20 = speed test. Set the real value after measuring s/it
+MAX_STEPS = 1500            # 20 = speed test. Set the real value after measuring s/it
 BATCH_SIZE = 1            # 1 sequence per step on the GPU
 GRAD_ACCUMULATION = 32    # effective batch = 32 sequences = 16,384 tokens per step
 LEARNING_RATE = 2e-4
