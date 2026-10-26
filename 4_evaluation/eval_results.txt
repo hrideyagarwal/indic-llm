@@ -1,0 +1,24 @@
+Loading held-out data...
+Hindi texts: 200 | English texts: 200 | 800 characters each
+
+== Model A: original LLaMA-3 ==
+({'bits_per_char': 1.0706, 'tokens_per_text': 414.6, 'per_token_ppl': 4.19}, {'bits_per_char': 0.8022, 'tokens_per_text': 180.1, 'per_token_ppl': 11.82})
+  A> भारत की राजधानी नई दिल्ली है और यह भारत का सबसे बड़ा शहर है। इसे पुरातन समय से ही एक व्यापारिक, आर्थिक और सांस्कृतिक केंद्र मानते आए हैं। 17वीं सदी तक यह ब्र
+  A> किसानों के लिए सरकार ने जो स्कीमें बनाई हैं वो सभी बिना पैसे देने के भी चल रहीं हैं। इस पर मीडिया और राजनीतिक दल लगातार सवाल उठा रहे हैं।
+आज हम आपको
+
+== Model B: expanded tokenizer + aligned embeddings (no training) ==
+({'bits_per_char': 2.3765, 'tokens_per_text': 359.0, 'per_token_ppl': 39.28}, {'bits_per_char': 0.8022, 'tokens_per_text': 180.1, 'per_token_ppl': 11.82})
+
+== Model C: after continued pre-training ==
+({'bits_per_char': 1.0449, 'tokens_per_text': 359.0, 'per_token_ppl': 5.02}, {'bits_per_char': 0.751, 'tokens_per_text': 180.1, 'per_token_ppl': 10.09})
+  C> भारत की राजधानी नई दिल्ली है और यह देश में कई प्रमुख सरकारी भवनों का घर है।
+  C> किसानों के लिए सरकार ने कई स्कीमें चलाई हैं।
+  C> स्वास्थ्य के लिए सबसे जरूरी है कि आप खुद पर नियन्त्रण रखें।
+  C> The capital of France is Paris , in northern central France . Other major cities include Lyon ( the second largest city and economic centre of France ) , Marseilles ( the country 's largest commercial port , and its second @-@ largest metropolitan area ) , Toulouse ( the fourth @-@ largest metropolitan area ) ,
+
+================ SUMMARY (bits per character, lower is better) ================
+Model                                             Hindi   English   Hindi tokens/text
+A  Original LLaMA-3                              1.0706    0.8022               414.6
+B  Expanded tokenizer, no training               2.3765    0.8022               359.0
+C  After continued pre-training                  1.0449     0.751               359.0
