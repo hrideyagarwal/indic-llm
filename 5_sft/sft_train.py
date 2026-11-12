@@ -12,7 +12,7 @@ CPT_DIR = "../3_training/cpt_output"       # the CPT model we continue from (set
 TRAIN_FILE = "sft_train.jsonl"
 OUTPUT_DIR = "./sft_output"
 
-MAX_STEPS = 20            # 20 = speed test; -1 = one full pass over the data
+MAX_STEPS = 1456            # 20 = speed test; -1 = one full pass over the data
 MAX_LENGTH = 1024
 BATCH_SIZE = 1
 GRAD_ACCUMULATION = 16    # 16 examples per optimiser step

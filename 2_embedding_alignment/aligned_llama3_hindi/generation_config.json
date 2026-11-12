@@ -5,5 +5,5 @@
   "max_length": 4096,
   "temperature": 0.6,
   "top_p": 0.9,
-  "transformers_version": "5.17.0"
+  "transformers_version": "5.20.2"
 }
