@@ -1,0 +1,5 @@
+Model                           ChrF as generated  ChrF first 2 sent.  avg chars  after cut  ref chars
+Ours (tokenizer + CPT + SFT)                21.74               22.27        410        182        143
+Original LLaMA-3 8B                         22.50               22.10        213        149        143
+Airavata                                    23.57               23.48        125        117        143
+OpenHathi (base)                            17.09               16.72        246        158        143

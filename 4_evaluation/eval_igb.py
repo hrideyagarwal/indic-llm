@@ -1,4 +1,4 @@
-﻿"""IndicGenBench (Hindi) evaluation.
+"""IndicGenBench (Hindi) evaluation.
 Usage:  python eval_igb.py ours|llama3|airavata [N]     (N = examples per task, default 200)
         python eval_igb.py report
 """
@@ -15,6 +15,8 @@ MODELS = {
                  "tok": "meta-llama/Meta-Llama-3-8B", "adapter": None, "chat": False},
     "airavata": {"label": "Airavata", "base": "ai4bharat/Airavata",
                  "tok": "ai4bharat/Airavata", "adapter": None, "chat": True},
+    "openhathi": {"label": "OpenHathi (base)", "base": "sarvamai/OpenHathi-7B-Hi-v0.1-Base",
+                  "tok": "sarvamai/OpenHathi-7B-Hi-v0.1-Base", "adapter": None, "chat": False},
 }
 
 TASKS = {

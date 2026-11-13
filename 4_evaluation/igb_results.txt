@@ -2,3 +2,4 @@ Model                                crosssum (ChrF)       flores (ChrF)    xqua
 Ours (tokenizer + CPT + SFT)                   21.74               47.67               61.32               50.62
 Original LLaMA-3 8B                             22.5               46.82               65.16               50.02
 Airavata                                       23.57               56.43               45.99               54.27
+OpenHathi (base)                               17.09                55.3               46.94               48.82

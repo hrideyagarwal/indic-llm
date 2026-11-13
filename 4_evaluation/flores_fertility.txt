@@ -1,0 +1,13 @@
+Vocabulary: original 128,256 -> expanded 130,256
+
+=== Flores-In Hindi, test split: 1,012 sentences, 25,643 words ===
+  Hindi tokens      : original 68,512 -> expanded 59,453   (13.2% fewer)
+  Tokens per word   : original 2.672 -> expanded 2.318
+  Sentences         : 1,006 shorter, 5 unchanged, 1 longer
+  English tokens    : original 27,171 -> expanded 27,171   (should be identical)
+
+=== Flores-In Hindi, dev split: 997 sentences, 24,607 words ===
+  Hindi tokens      : original 65,394 -> expanded 56,958   (12.9% fewer)
+  Tokens per word   : original 2.658 -> expanded 2.315
+  Sentences         : 982 shorter, 15 unchanged, 0 longer
+  English tokens    : original 25,792 -> expanded 25,792   (should be identical)
