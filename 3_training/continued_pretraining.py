@@ -10,7 +10,7 @@ ALIGNED_MODEL_DIR = "../2_embedding_alignment/aligned_llama3_hindi"
 TOKENIZER_DIR = "../1_tokenizer/modified_tokenizer"
 CORPUS_PATH = "./cpt_mixed_corpus.txt"   # 75% Hindi / 25% English — prevents English forgetting
 OUTPUT_DIR = "./cpt_output"
-HF_TOKEN = os.environ.get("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")    # set with: export HF_TOKEN=your_token
+HF_TOKEN = os.environ.get("HF_TOKEN")    # set with: export HF_TOKEN=your_token
 
 MAX_SEQ_LENGTH = 512
 MAX_STEPS = 4044            # 20 = speed test. Set the real value after measuring s/it
