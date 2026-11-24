@@ -1,0 +1,32 @@
+{
+ "random_step0": {
+  "hindi": 3.1717,
+  "english": 0.8047,
+  "loss": null
+ },
+ "plain_step0": {
+  "hindi": 2.39,
+  "english": 0.8022,
+  "loss": null
+ },
+ "ours_step0": {
+  "hindi": 2.3765,
+  "english": 0.8022,
+  "loss": null
+ },
+ "random_s42": {
+  "hindi": 1.2228,
+  "english": 0.7882,
+  "loss": 2.1802
+ },
+ "plain_s42": {
+  "hindi": 1.1383,
+  "english": 0.7852,
+  "loss": 2.0764
+ },
+ "ours_s42": {
+  "hindi": 1.1399,
+  "english": 0.783,
+  "loss": 2.0702
+ }
+}

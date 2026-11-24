@@ -1,0 +1,36 @@
+Original examples: 23,331
+  + igb_crosssum      500
+  + igb_xorqa         485
+  + igb_xquad         515
+  + nmt_extra      10,000
+New examples (task sets x5): 11,500 | TOTAL: 34,831 | optimiser steps (16 per step): 2,177
+Skipped: igb_xorqa (leak removed): 2, igb_xorqa (passage too long): 1, nmt_extra (already in v1): 178
+
+--- example [igb_crosssum] ---
+market. Officials would "inspect all the local chicken farms and collect more samples for testing to ensure that local farms are not affected by H7 avian influenza", he said. Television footage showed officials in protective suits putting chickens into bins pumped with carbon 
+सारांश:
+<|assistant|>
+चीन से आयात किए गए मुर्गियों में बर्ड फ्लू वायरस एच7एन9 पाए जाने के बाद हाँगकाँग में 20,000 मुर्गियों को मारा जा रहा है.
+
+--- example [igb_xquad] ---
+की सेवाओं का निजीकरण शामिल था, जैसे कि बिजली और सार्वजनिक परिवहन. साथ ही, स्वास्थ्य, शिक्षा, और सार्वजनिक परिवहन के इन्फ्रास्ट्रक्चर जैसी सार्वजनिक सेवाओं की फंडिंग में कमी करना भी शामिल था.
+प्रश्न: साल 1992 में किस सरकार ने अर्थव्यवस्था को वापस खड़ा करने के लिए कैंपेन चलाए थे?
+उत्तर:
+<|assistant|>
+केनेट
+
+--- example [igb_xorqa] ---
+at 12.10 pm) in Cuttack, Orissa Division, Bengal Province, to Prabhavati Dutt Bose and Janakinath Bose, an advocate belonging to a Kayastha family. He was the ninth in a family of 14 children. His family was well to do.
+प्रश्न: नेताजी सुभाष चंद्र बोस का जन्म किस शहर में हुआ था?
+उत्तर:
+<|assistant|>
+कटक, उड़ीसा डिवीजन, बंगाल प्रांत
+
+--- example [nmt_extra] ---
+<|user|>
+नीचे दिए गए अंग्रेज़ी वाक्य का हिंदी में अनुवाद कीजिए।
+
+अंग्रेज़ी: The building material they used was a reddish-golden Sandstone found locally.
+हिंदी:
+<|assistant|>
+उन्होंने जिस निर्माण सामग्री का उपयोग किया वह स्थानीय रूप से पाया जाने वाला लाल-सुनहरा बलुआ पत्थर था।

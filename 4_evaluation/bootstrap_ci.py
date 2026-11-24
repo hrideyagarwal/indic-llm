@@ -1,17 +1,17 @@
-﻿import json, os, random
+import json, os, random
 import sacrebleu
 from sacrebleu.metrics import CHRF
 from eval_igb import token_f1
 
-MODELS = [("ours", "Ours"), ("llama3", "LLaMA-3 8B"), ("airavata", "Airavata"), ("openhathi", "OpenHathi")]
+MODELS = [("ours_v2", "Ours v2"), ("ours", "Ours"), ("llama3", "LLaMA-3 8B"), ("airavata", "Airavata"), ("openhathi", "OpenHathi")]
 TASKS = [("crosssum", "ChrF"), ("flores", "ChrF"), ("xquad", "Token-F1"), ("xorqa", "Token-F1")]
-B = 1000                      # bootstrap resamples
+import sys; SUFFIX = sys.argv[1] if len(sys.argv) > 1 else ""; B = 1000                      # bootstrap resamples
 rng = random.Random(0)
 chrf = CHRF()
 
 res = {}
 for name, _ in MODELS:
-    path = os.path.join("igb_results", f"igb_{name}.json")
+    path = os.path.join("igb_results", f"igb_{name}{SUFFIX}.json")
     if os.path.exists(path):
         res[name] = json.load(open(path, encoding="utf-8"))
 
@@ -52,14 +52,17 @@ for task, metric in TASKS:
     for n, lab in have:
         lo, hi = ci(boot[n])
         out.append(f"  {lab:<12} {fs[n](full):6.2f}   95% CI [{lo:6.2f}, {hi:6.2f}]")
-    if "ours" in boot:
+    for me, me_lab in [("ours_v2", "Ours v2"), ("ours", "Ours")]:
+        if me not in boot:
+            continue
         for n, lab in have:
-            if n == "ours":
+            if n == me or (me == "ours" and n == "ours_v2"):
                 continue
-            diff = [a - b for a, b in zip(boot["ours"], boot[n])]
+            diff = [a - b for a, b in zip(boot[me], boot[n])]
             lo, hi = ci(diff)
-            verdict = "ours better" if lo > 0 else ("ours worse" if hi < 0 else "no clear difference")
-            out.append(f"  Ours - {lab:<12} {fs['ours'](full) - fs[n](full):+6.2f}   95% CI [{lo:+6.2f}, {hi:+6.2f}]   -> {verdict}")
+            verdict = "better" if lo > 0 else ("worse" if hi < 0 else "no clear difference")
+            out.append(f"  {me_lab} - {lab:<12} {fs[me](full) - fs[n](full):+6.2f}   95% CI [{lo:+6.2f}, {hi:+6.2f}]   -> {me_lab} {verdict}" if verdict != "no clear difference" else
+                       f"  {me_lab} - {lab:<12} {fs[me](full) - fs[n](full):+6.2f}   95% CI [{lo:+6.2f}, {hi:+6.2f}]   -> no clear difference")
 text = "\n".join(out)
 print(text)
-open("igb_confidence.txt", "w", encoding="utf-8").write(text + "\n")
+open(f"igb_confidence{SUFFIX}.txt", "w", encoding="utf-8").write(text + "\n")

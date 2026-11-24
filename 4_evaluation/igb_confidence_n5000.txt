@@ -1,0 +1,56 @@
+
+=== crosssum (ChrF, n=481) ===
+  Ours v2       25.64   95% CI [ 24.79,  26.53]
+  Ours          22.36   95% CI [ 21.79,  22.98]
+  LLaMA-3 8B    22.82   95% CI [ 22.08,  23.51]
+  Airavata      23.50   95% CI [ 22.64,  24.30]
+  OpenHathi     17.41   95% CI [ 16.74,  18.07]
+  Ours v2 - Ours          +3.28   95% CI [ +2.41,  +4.13]   -> Ours v2 better
+  Ours v2 - LLaMA-3 8B    +2.82   95% CI [ +1.99,  +3.69]   -> Ours v2 better
+  Ours v2 - Airavata      +2.14   95% CI [ +1.36,  +2.94]   -> Ours v2 better
+  Ours v2 - OpenHathi     +8.23   95% CI [ +7.30,  +9.25]   -> Ours v2 better
+  Ours - LLaMA-3 8B    -0.45   95% CI [ -1.24,  +0.25]   -> no clear difference
+  Ours - Airavata      -1.14   95% CI [ -1.94,  -0.25]   -> Ours worse
+  Ours - OpenHathi     +4.95   95% CI [ +4.18,  +5.74]   -> Ours better
+
+=== flores (ChrF, n=1012) ===
+  Ours v2       49.65   95% CI [ 48.85,  50.47]
+  Ours          46.42   95% CI [ 45.55,  47.31]
+  LLaMA-3 8B    46.42   95% CI [ 45.57,  47.30]
+  Airavata      55.06   95% CI [ 54.12,  55.99]
+  OpenHathi     55.06   95% CI [ 53.98,  56.04]
+  Ours v2 - Ours          +3.22   95% CI [ +2.64,  +3.82]   -> Ours v2 better
+  Ours v2 - LLaMA-3 8B    +3.23   95% CI [ +2.51,  +3.85]   -> Ours v2 better
+  Ours v2 - Airavata      -5.41   95% CI [ -6.12,  -4.77]   -> Ours v2 worse
+  Ours v2 - OpenHathi     -5.42   95% CI [ -6.17,  -4.53]   -> Ours v2 worse
+  Ours - LLaMA-3 8B    +0.00   95% CI [ -0.78,  +0.75]   -> no clear difference
+  Ours - Airavata      -8.64   95% CI [ -9.42,  -7.83]   -> Ours worse
+  Ours - OpenHathi     -8.64   95% CI [ -9.53,  -7.65]   -> Ours worse
+
+=== xquad (Token-F1, n=1190) ===
+  Ours v2       69.97   95% CI [ 67.81,  72.12]
+  Ours          62.75   95% CI [ 60.50,  64.84]
+  LLaMA-3 8B    67.67   95% CI [ 65.63,  69.70]
+  Airavata      47.45   95% CI [ 44.98,  49.74]
+  OpenHathi     47.82   95% CI [ 45.37,  50.25]
+  Ours v2 - Ours          +7.22   95% CI [ +5.53,  +8.84]   -> Ours v2 better
+  Ours v2 - LLaMA-3 8B    +2.31   95% CI [ +0.52,  +4.16]   -> Ours v2 better
+  Ours v2 - Airavata     +22.52   95% CI [+20.34, +24.91]   -> Ours v2 better
+  Ours v2 - OpenHathi    +22.15   95% CI [+19.96, +24.60]   -> Ours v2 better
+  Ours - LLaMA-3 8B    -4.91   95% CI [ -6.89,  -2.81]   -> Ours worse
+  Ours - Airavata     +15.30   95% CI [+13.07, +17.72]   -> Ours better
+  Ours - OpenHathi    +14.93   95% CI [+12.56, +17.31]   -> Ours better
+
+=== xorqa (Token-F1, n=539) ===
+  Ours v2       50.19   95% CI [ 46.35,  53.71]
+  Ours          49.07   95% CI [ 45.25,  52.71]
+  LLaMA-3 8B    47.05   95% CI [ 43.31,  50.82]
+  Airavata      49.21   95% CI [ 45.35,  52.72]
+  OpenHathi     45.27   95% CI [ 41.55,  49.16]
+  Ours v2 - Ours          +1.12   95% CI [ -1.54,  +4.00]   -> no clear difference
+  Ours v2 - LLaMA-3 8B    +3.14   95% CI [ -0.05,  +6.23]   -> no clear difference
+  Ours v2 - Airavata      +0.98   95% CI [ -2.40,  +4.24]   -> no clear difference
+  Ours v2 - OpenHathi     +4.92   95% CI [ +1.37,  +8.35]   -> Ours v2 better
+  Ours - LLaMA-3 8B    +2.02   95% CI [ -1.34,  +5.02]   -> no clear difference
+  Ours - Airavata      -0.14   95% CI [ -3.79,  +3.13]   -> no clear difference
+  Ours - OpenHathi     +3.80   95% CI [ +0.38,  +7.13]   -> Ours better
