@@ -28,5 +28,35 @@
   "hindi": 1.1399,
   "english": 0.783,
   "loss": 2.0702
+ },
+ "random_s1": {
+  "hindi": 1.2253,
+  "english": 0.7852,
+  "loss": 2.1698
+ },
+ "plain_s1": {
+  "hindi": 1.1422,
+  "english": 0.7828,
+  "loss": 2.075
+ },
+ "ours_s1": {
+  "hindi": 1.1348,
+  "english": 0.7794,
+  "loss": 2.0672
+ },
+ "random_s2": {
+  "hindi": 1.2248,
+  "english": 0.7843,
+  "loss": 2.1896
+ },
+ "plain_s2": {
+  "hindi": 1.1396,
+  "english": 0.7829,
+  "loss": 2.0902
+ },
+ "ours_s2": {
+  "hindi": 1.1386,
+  "english": 0.7841,
+  "loss": 2.0828
  }
 }

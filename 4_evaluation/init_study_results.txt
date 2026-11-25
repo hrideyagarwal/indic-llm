@@ -1,10 +1,10 @@
 Held-out bits per character (lower is better); mean ± std over seeds
 Start                    Hindi, step 0       Hindi, step 300     English, step 300    train loss 250-300  runs
-Random                          3.1717                1.2228                0.7882                2.1802     1
-Plain average (FVT)               2.39                1.1383                0.7852                2.0764     1
-Ours (rescaled)                 2.3765                1.1399                0.7830                2.0702     1
+Random                          3.1717       1.2243 ± 0.0013       0.7859 ± 0.0020       2.1799 ± 0.0099     3
+Plain average (FVT)               2.39       1.1400 ± 0.0020       0.7836 ± 0.0014       2.0805 ± 0.0084     3
+Ours (rescaled)                 2.3765       1.1378 ± 0.0027       0.7822 ± 0.0025       2.0734 ± 0.0083     3
 
 Same-seed differences in held-out Hindi (negative = first one is better):
-  Ours (rescaled) - Plain average (FVT): [0.0016]  mean +0.0016  (0 of 1 seeds favour Ours (rescaled))
-  Ours (rescaled) - Random: [-0.0829]  mean -0.0829  (1 of 1 seeds favour Ours (rescaled))
-  Plain average (FVT) - Random: [-0.0845]  mean -0.0845  (1 of 1 seeds favour Plain average (FVT))
+  Ours (rescaled) - Plain average (FVT): [0.0016, -0.0074, -0.001]  mean -0.0023  (2 of 3 seeds favour Ours (rescaled))
+  Ours (rescaled) - Random: [-0.0829, -0.0905, -0.0862]  mean -0.0865  (3 of 3 seeds favour Ours (rescaled))
+  Plain average (FVT) - Random: [-0.0845, -0.0831, -0.0852]  mean -0.0843  (3 of 3 seeds favour Plain average (FVT))
