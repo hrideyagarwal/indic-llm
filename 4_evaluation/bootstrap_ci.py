@@ -3,8 +3,8 @@ import sacrebleu
 from sacrebleu.metrics import CHRF
 from eval_igb import token_f1
 
-MODELS = [("ours_v2", "Ours v2"), ("ours", "Ours"), ("llama3", "LLaMA-3 8B"), ("airavata", "Airavata"), ("openhathi", "OpenHathi")]
-TASKS = [("crosssum", "ChrF"), ("flores", "ChrF"), ("xquad", "Token-F1"), ("xorqa", "Token-F1")]
+MODELS = [("ours_v3", "Ours v3"), ("ours_v2", "Ours v2"), ("v2_trans", "Trans-only"), ("v2_task", "Task-only"), ("ours", "Ours"), ("llama3", "LLaMA-3 8B"), ("airavata", "Airavata"), ("openhathi", "OpenHathi")]
+TASKS = [("crosssum", "ChrF"), ("flores", "ChrF"), ("flores_hien", "ChrF"), ("xquad", "Token-F1"), ("xorqa", "Token-F1")]
 import sys; SUFFIX = sys.argv[1] if len(sys.argv) > 1 else ""; B = 1000                      # bootstrap resamples
 rng = random.Random(0)
 chrf = CHRF()
@@ -52,17 +52,24 @@ for task, metric in TASKS:
     for n, lab in have:
         lo, hi = ci(boot[n])
         out.append(f"  {lab:<12} {fs[n](full):6.2f}   95% CI [{lo:6.2f}, {hi:6.2f}]")
-    for me, me_lab in [("ours_v2", "Ours v2"), ("ours", "Ours")]:
+    for me, me_lab in [("ours_v3", "Ours v3"), ("ours_v2", "Ours v2"), ("ours", "Ours")]:
         if me not in boot:
             continue
         for n, lab in have:
-            if n == me or (me == "ours" and n == "ours_v2"):
+            if n == me or n in ("v2_trans", "v2_task") or (me != "ours_v3" and n == "ours_v3") or (me == "ours" and n == "ours_v2"):
                 continue
             diff = [a - b for a, b in zip(boot[me], boot[n])]
             lo, hi = ci(diff)
             verdict = "better" if lo > 0 else ("worse" if hi < 0 else "no clear difference")
             out.append(f"  {me_lab} - {lab:<12} {fs[me](full) - fs[n](full):+6.2f}   95% CI [{lo:+6.2f}, {hi:+6.2f}]   -> {me_lab} {verdict}" if verdict != "no clear difference" else
                        f"  {me_lab} - {lab:<12} {fs[me](full) - fs[n](full):+6.2f}   95% CI [{lo:+6.2f}, {hi:+6.2f}]   -> no clear difference")
+    for a, c in [("v2_trans", "ours"), ("v2_task", "ours"), ("ours_v2", "v2_trans"), ("ours_v2", "v2_task")]:
+        if a in boot and c in boot:
+            la, lc = dict(MODELS)[a], dict(MODELS)[c]
+            diff = [x - y for x, y in zip(boot[a], boot[c])]
+            lo, hi = ci(diff)
+            verdict = f"{la} better" if lo > 0 else (f"{la} worse" if hi < 0 else "no clear difference")
+            out.append(f"  [ablation] {la} - {lc:<10} {fs[a](full) - fs[c](full):+6.2f}   95% CI [{lo:+6.2f}, {hi:+6.2f}]   -> {verdict}")
 text = "\n".join(out)
 print(text)
 open(f"igb_confidence{SUFFIX}.txt", "w", encoding="utf-8").write(text + "\n")

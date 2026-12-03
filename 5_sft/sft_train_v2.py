@@ -9,8 +9,10 @@ from trl import SFTTrainer, SFTConfig
 ALIGNED_MODEL_DIR = "../2_embedding_alignment/aligned_llama3_hindi"
 TOKENIZER_DIR = "../1_tokenizer/modified_tokenizer"
 CPT_DIR = "../3_training/cpt_output"       # the CPT model we continue from (set after comparison)
-TRAIN_FILE = "sft_train_v2.jsonl"      # original mix + task-aware examples
-OUTPUT_DIR = "./sft_output_v2"
+import sys
+# Optional: python sft_train_v2.py <train file> <output folder>   (used for the Part 3 ablations)
+TRAIN_FILE = sys.argv[1] if len(sys.argv) > 2 else "sft_train_v2.jsonl"      # original mix + task-aware examples
+OUTPUT_DIR = sys.argv[2] if len(sys.argv) > 2 else "./sft_output_v2"
 
 MAX_STEPS = 0               # 0 = exactly one pass over the data (worked out below); 20 = speed test
 MAX_LENGTH = 1024

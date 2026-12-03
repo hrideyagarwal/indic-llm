@@ -1,0 +1,32 @@
+[
+ {
+  "model": "Original LLaMA-3",
+  "read_tokens_per_text": 415.6,
+  "read_ms_per_text": 127.9,
+  "read_chars_per_sec": 6256,
+  "gen_tokens_per_sec": 33.2,
+  "gen_chars_per_token": 1.89,
+  "gen_hindi_share": 0.73,
+  "gen_chars_per_sec": 62.6
+ },
+ {
+  "model": "Ours, no adapter (tokenizer only)",
+  "read_tokens_per_text": 360.0,
+  "read_ms_per_text": 118.8,
+  "read_chars_per_sec": 6735,
+  "gen_tokens_per_sec": 34.0,
+  "gen_chars_per_token": 1.16,
+  "gen_hindi_share": 0.54,
+  "gen_chars_per_sec": 39.6
+ },
+ {
+  "model": "Ours v2 (with adapter)",
+  "read_tokens_per_text": 360.0,
+  "read_ms_per_text": 148.0,
+  "read_chars_per_sec": 5405,
+  "gen_tokens_per_sec": 14.2,
+  "gen_chars_per_token": 2.4,
+  "gen_hindi_share": 0.8,
+  "gen_chars_per_sec": 34.0
+ }
+]

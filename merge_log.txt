@@ -1,0 +1,18 @@
+
+[run_capped 2026-11-26 12:33] cap 25 GB | command: python merge_adapter.py
+[run_capped] memory cap of 25 GB is ON
+Traceback (most recent call last):
+  File "D:\indic\indic-llm\merge_adapter.py", line 5, in <module>
+    import shutil, torch
+ModuleNotFoundError: No module named 'torch'
+[run_capped 2026-11-26 12:33] finished with exit code 1 | peak memory 0.0 GB
+
+[run_capped 2026-11-26 12:43] cap 25 GB | command: D:\indic\indic-llm\venv\Scripts\python.exe merge_adapter.py
+[run_capped] memory cap of 25 GB is ON
+W1126 12:43:13.718000 9840 venv\Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading base model on the GPU (bf16)...
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   1%|          | 2/291 [00:00<00:21, 13.37it/s]Loading weights:   5%|▍         | 14/291 [00:00<00:04, 59.45it/s]Loading weights:   7%|▋         | 21/291 [00:00<00:05, 48.54it/s]Loading weights:   9%|▉         | 27/291 [00:00<00:07, 36.60it/s]Loading weights:  11%|█▏        | 33/291 [00:00<00:08, 31.69it/s]Loading weights:  15%|█▌        | 44/291 [00:01<00:05, 41.71it/s]Loading weights:  17%|█▋        | 49/291 [00:01<00:05, 41.40it/s]Loading weights:  19%|█▊        | 54/291 [00:01<00:06, 36.94it/s]Loading weights:  22%|██▏       | 63/291 [00:01<00:06, 37.05it/s]Loading weights:  25%|██▍       | 72/291 [00:01<00:06, 36.26it/s]Loading weights:  27%|██▋       | 78/291 [00:02<00:06, 34.30it/s]Loading weights:  30%|██▉       | 86/291 [00:02<00:06, 33.60it/s]Loading weights:  33%|███▎      | 96/291 [00:02<00:04, 40.28it/s]Loading weights:  35%|███▍      | 101/291 [00:02<00:04, 41.64it/s]Loading weights:  37%|███▋      | 108/291 [00:02<00:04, 38.66it/s]Loading weights:  40%|███▉      | 116/291 [00:03<00:04, 37.73it/s]Loading weights:  43%|████▎     | 125/291 [00:03<00:04, 37.78it/s]Loading weights:  46%|████▋     | 135/291 [00:03<00:03, 39.23it/s]Loading weights:  48%|████▊     | 141/291 [00:03<00:04, 34.46it/s]Loading weights:  53%|█████▎    | 153/291 [00:03<00:03, 40.61it/s]Loading weights:  55%|█████▌    | 161/291 [00:04<00:03, 37.29it/s]Loading weights:  58%|█████▊    | 170/291 [00:04<00:03, 37.91it/s]Loading weights:  62%|██████▏   | 179/291 [00:04<00:02, 44.70it/s]Loading weights:  63%|██████▎   | 184/291 [00:04<00:02, 39.86it/s]Loading weights:  65%|██████▍   | 189/291 [00:04<00:02, 36.72it/s]Loading weights:  68%|██████▊   | 197/291 [00:05<00:02, 34.85it/s]Loading weights:  70%|██████▉   | 203/291 [00:05<00:02, 31.70it/s]Loading weights:  74%|███████▍  | 216/291 [00:05<00:02, 36.75it/s]Loading weights:  77%|███████▋  | 224/291 [00:05<00:01, 37.42it/s]Loading weights:  80%|████████  | 234/291 [00:06<00:01, 36.97it/s]Loading weights:  82%|████████▏ | 240/291 [00:06<00:01, 35.05it/s]Loading weights:  85%|████████▌ | 248/291 [00:06<00:01, 41.02it/s]Loading weights:  87%|████████▋ | 253/291 [00:06<00:01, 36.20it/s]Loading weights:  89%|████████▊ | 258/291 [00:06<00:01, 30.70it/s]Loading weights:  92%|█████████▏| 267/291 [00:07<00:00, 32.09it/s]Loading weights:  95%|█████████▌| 277/291 [00:07<00:00, 41.43it/s]Loading weights:  97%|█████████▋| 282/291 [00:07<00:00, 41.02it/s]Loading weights: 100%|██████████| 291/291 [00:07<00:00, 38.55it/s]
+Applying and merging the adapter...
+Saving...
+Writing model shards:   0%|          | 0/9 [00:00<?, ?it/s]Writing model shards:  11%|█         | 1/9 [00:08<01:09,  8.73s/it]Writing model shards:  22%|██▏       | 2/9 [00:22<01:21, 11.65s/it][run_capped 2026-11-26 12:44] finished with exit code 3221225477 | peak memory 25.0 GB

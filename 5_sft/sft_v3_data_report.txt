@@ -1,0 +1,21 @@
+v2 examples: 34,831 | reversed (Hindi->English) added: 10,990 {'nmt_extra_rev': 10000, 'nmt-seed_rev': 990}
+TOTAL: 45,821 | optimiser steps (16 per step): 2,864
+Skipped: none
+
+--- example [nmt_extra_rev] ---
+<|user|>
+Translate the following Hindi sentence into English.
+
+Hindi: मस्जिद के तोड़े जाने से एक दिन पहले विवादित भाषण देने के कारण वाजपेयी खुद सार्वजनिक जांच के दायरे में आ गए थे।
+English:
+<|assistant|>
+Vajpayee himself came under public scrutiny owing to his controversial speech one day prior to the mosque demolition.
+
+--- example [nmt-seed_rev] ---
+<|user|>
+Translate the following Hindi sentence into English.
+
+Hindi: सिक्किम में 2011 में प्रति व्यक्ति औसत आय 81,159 रुपये थी।
+English:
+<|assistant|>
+In 2011, the average per capita income in Sikkim stood at ₹ 81,159.

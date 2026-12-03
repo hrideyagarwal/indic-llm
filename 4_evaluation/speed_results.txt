@@ -1,0 +1,9 @@
+Same 200 held-out Hindi texts (800 chars each); generation: 50 prompts x 128 new tokens; 4-bit, greedy, one GPU
+Model                                tokens/text  read ms/text  read chars/s  gen tokens/s  gen chars/token  gen chars/s  Hindi share
+Original LLaMA-3                           415.6         127.9          6256          33.2             1.89         62.6         0.73
+Ours, no adapter (tokenizer only)          360.0         118.8          6735          34.0             1.16         39.6         0.54
+Ours v2 (with adapter)                     360.0         148.0          5405          14.2              2.4         34.0          0.8
+
+Relative to the original LLaMA-3:
+  Ours, no adapter (tokenizer only): tokens per text -13.4% | reading speed +7.7% | writing speed (chars/s) -36.7%
+  Ours v2 (with adapter): tokens per text -13.4% | reading speed -13.6% | writing speed (chars/s) -45.7%

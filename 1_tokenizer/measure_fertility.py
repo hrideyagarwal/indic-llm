@@ -1,9 +1,10 @@
+import os
 from transformers import AutoTokenizer
 import numpy as np
 
 # ── CONFIG ────────────────────────────────────────────────
 MODEL_ID = "meta-llama/Meta-Llama-3-8B"
-HF_TOKEN = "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"  
+HF_TOKEN = os.environ.get("HF_TOKEN")  # set in your shell; never write a token in code
 # ──────────────────────────────────────────────────────────
 
 # Sample Hindi sentences covering different domains

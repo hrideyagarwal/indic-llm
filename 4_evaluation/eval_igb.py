@@ -17,6 +17,12 @@ MODELS = {
                  "tok": "ai4bharat/Airavata", "adapter": None, "chat": True},
     "ours_v2":  {"label": "Ours v2 (task-aware SFT)", "base": "../2_embedding_alignment/aligned_llama3_hindi",
                  "tok": "../1_tokenizer/modified_tokenizer", "adapter": "../5_sft/sft_output_v2", "chat": True},
+    "ours_v3":  {"label": "Ours v3 (+ Hindi->English pairs)", "base": "../2_embedding_alignment/aligned_llama3_hindi",
+                 "tok": "../1_tokenizer/modified_tokenizer", "adapter": "../5_sft/sft_output_v3", "chat": True},
+    "v2_trans": {"label": "Ablation: + translation only", "base": "../2_embedding_alignment/aligned_llama3_hindi",
+                 "tok": "../1_tokenizer/modified_tokenizer", "adapter": "../5_sft/sft_output_trans", "chat": True},
+    "v2_task":  {"label": "Ablation: + task examples only", "base": "../2_embedding_alignment/aligned_llama3_hindi",
+                 "tok": "../1_tokenizer/modified_tokenizer", "adapter": "../5_sft/sft_output_task", "chat": True},
     "openhathi": {"label": "OpenHathi (base)", "base": "sarvamai/OpenHathi-7B-Hi-v0.1-Base",
                   "tok": "sarvamai/OpenHathi-7B-Hi-v0.1-Base", "adapter": None, "chat": False},
 }
@@ -24,6 +30,7 @@ MODELS = {
 TASKS = {
     "crosssum": {"repo": "google/IndicGenBench_crosssum_in", "file": "crosssum_english-hi_{}.json", "metric": "ChrF", "max_new": 200},
     "flores":   {"repo": "google/IndicGenBench_flores_in",   "file": "flores_en_hi_{}.json",        "metric": "ChrF", "max_new": 200},
+    "flores_hien": {"repo": "google/IndicGenBench_flores_in", "file": "flores_hi_en_{}.json",       "metric": "ChrF", "max_new": 150},
     "xquad":    {"repo": "google/IndicGenBench_xquad_in",    "file": "xquad_hi_{}.json",            "metric": "Token-F1", "max_new": 40},
     "xorqa":    {"repo": "google/IndicGenBench_xorqa_in",    "file": "xorqa_hi_{}.json",            "metric": "Token-F1", "max_new": 40},
 }
@@ -56,6 +63,16 @@ def build(task, ex, demo):
                 f"लेख: {one_line(demo['text'], 1200)}\nसारांश: {one_line(demo['summary'])}\n\n"
                 f"लेख: {one_line(ex['text'], 3000)}\nसारांश:")
         return body, [one_line(ex["summary"])]
+    if task == "flores_hien":
+        hi = lambda s: any("\u0900" <= ch <= "\u097F" for ch in s)
+        if not hi(ex["source"]):                      # make sure "source" is the Hindi side
+            ex = {"source": ex["target"], "target": ex["source"]}
+        if not hi(demo["source"]):
+            demo = {"source": demo["target"], "target": demo["source"]}
+        body = ("Translate the following Hindi sentence into English.\n\n"
+                f"Hindi: {one_line(demo['source'])}\nEnglish: {one_line(demo['target'])}\n\n"
+                f"Hindi: {one_line(ex['source'])}\nEnglish:")
+        return body, [one_line(ex["target"])]
     if task == "flores":
         body = ("नीचे दिए गए अंग्रेज़ी वाक्य का हिंदी में अनुवाद कीजिए।\n\n"
                 f"अंग्रेज़ी: {one_line(demo['source'])}\nहिंदी: {one_line(demo['target'])}\n\n"
